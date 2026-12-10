@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#6c5ce7" />
+<title>BelajarPas — Cek Gaya Belajarmu dalam 2 Menit</title>
+<meta name="description" content="Belajar berjam-jam tapi materi susah nempel? Cek gaya belajar Visual, Auditori, atau Kinestetik lewat 8 pertanyaan singkat. Gratis, tanpa daftar." />
+<meta property="og:title" content="BelajarPas — Cek Gaya Belajarmu dalam 2 Menit" />
+<meta property="og:description" content="8 pertanyaan singkat untuk tahu cara belajar yang paling pas buat kamu. Gratis, tanpa perlu bikin akun." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #faf9ff;
+    --card: #ffffff;
+    --ink: #1b1a30;
+    --muted: #66657f;
+    --line: #ebe9f6;
+    --primary: #6c5ce7;
+    --primary-dark: #4f3ed4;
+    --primary-soft: #efecff;
+    --mint: #00bfa6;
+    --shadow: 0 14px 36px rgba(48, 36, 121, .08);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background:
+      radial-gradient(700px 420px at 100% -8%, #e7e2ff 0%, transparent 62%),
+      radial-gradient(600px 380px at -20% 42%, #e2faf4 0%, transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px calc(110px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 0 0;
+  }
+  .mark {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), #9b8cff);
+    color: #fff; font-weight: 800; font-size: 19px;
+    box-shadow: 0 7px 16px rgba(108, 92, 231, .28);
+  }
+  .brand { font-weight: 800; font-size: 16px; letter-spacing: -.3px; line-height: 1.1; }
+  .brand small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .2px; }
+
+  .hero { padding-top: 26px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+  .badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--mint); box-shadow: 0 0 0 4px rgba(0, 191, 166, .14);
+  }
+  h1 {
+    font-size: clamp(27px, 7.4vw, 39px);
+    line-height: 1.13;
+    letter-spacing: -1.1px;
+    font-weight: 800;
+    margin: 18px 0 14px;
+    max-width: 16ch;
+  }
+  h1 .hl {
+    background: linear-gradient(120deg, var(--primary), #00a893);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    font-size: 16px;
+    line-height: 1.66;
+    color: var(--muted);
+    margin: 0 0 24px;
+    max-width: 34ch;
+  }
+  .micro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .micro span { display: inline-flex; align-items: center; gap: 5px; }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 54px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #543fd6, #735eea);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(84, 63, 214, .28);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(84, 63, 214, .34); }
+  .btn:active { transform: scale(.985); }
+  .btn .arrow { font-size: 19px; transition: transform .18s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  section { padding-top: 54px; }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(25px, 6.8vw, 31px);
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    font-weight: 800;
+    margin: 0 0 12px;
+  }
+  .sec-lead { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0 0 22px; }
+
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .item .ico {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 21px;
+    background: var(--primary-soft);
+  }
+  .item.green .ico { background: #e4f9f4; }
+  .item h3 { margin: 0 0 5px; font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .item p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .item.alert .ico { background: #fff0eb; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 26px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 46px;
+    bottom: 4px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, #d9d3fa 0 5px, transparent 5px 10px);
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    flex: 0 0 auto;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 7px 16px rgba(108, 92, 231, .26);
+    z-index: 1;
+  }
+  .step h3 { margin: 8px 0 5px; font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+  .final {
+    margin-top: 56px;
+    background: linear-gradient(150deg, #211b4d, #3b2f8f);
+    border-radius: 26px;
+    padding: 30px 24px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(39, 28, 105, .2);
+  }
+  .final .final-emoji { font-size: 42px; line-height: 1; }
+  .final h2 { color: #fff; font-size: 26px; margin: 14px 0 10px; }
+  .final p { margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #d8d3ff; }
+  .final .btn {
+    background: #fff;
+    color: #2f247e;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+  }
+  .final .btn:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .24); }
+  .final .free { font-size: 12px; font-weight: 700; color: #c9c2ff; margin: 14px 0 0; }
+
+  footer {
+    text-align: center;
+    padding: 34px 0 10px;
+    color: #9694ad;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sticky {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 11px 20px calc(11px + env(safe-area-inset-bottom));
+    transform: translateY(110%);
+    opacity: 0;
+    transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .3s ease;
+    pointer-events: none;
+  }
+  .sticky.show { transform: none; opacity: 1; pointer-events: auto; }
+  .sticky-inner {
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticky p { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.35; flex: 1; }
+  .sticky .btn { width: auto; min-height: 48px; padding: 12px 16px; font-size: 13px; white-space: nowrap; }
+
+  @media (min-width: 520px) {
+    .wrap { padding-top: 12px; }
+    section { padding-top: 64px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="mark">B</div>
+      <div class="brand">BelajarPas<small>Kuis Gaya Belajar</small></div>
+    </div>
+
+    <header class="hero">
+      <span class="badge"><span class="dot"></span> GRATIS · TANPA DAFTAR</span>
+      <h1>Belajar Berjam-jam Tapi Materi Susah Nempel? <span class="hl">Cek Gaya Belajarmu dalam 2 Menit!</span></h1>
+      <p class="sub">Temukan apakah kamu tipe Visual, Auditori, atau Kinestetik lewat 8 pertanyaan singkat—lengkap dengan tips cara belajar yang paling pas buat persiapan ujian dan kuliah.</p>
+      <a class="btn" href="../" data-cta>Cek Gaya Belajarku Sekarang (Gratis) <span class="arrow">→</span></a>
+      <div class="micro">
+        <span>⏱️ Kurang dari 2 menit</span>
+        <span>📝 8 pertanyaan</span>
+        <span>🎯 Hasil langsung muncul</span>
+      </div>
+    </header>
+
+    <section id="masalah">
+      <span class="kicker">Kenapa belajar terasa berat?</span>
+      <h2>Rasa ini pernah kamu alami?</h2>
+      <p class="sec-lead">Bukan karena kamu malas. Sering kali caranya yang belum cocok dengan otakmu.</p>
+      <div class="cards">
+        <div class="item alert">
+          <div class="ico">📚</div>
+          <div>
+            <h3>Catatan sudah panjang, tetap lupa</h3>
+            <p>Menulis banyak sampai tangan pegal, tapi pas ujian materi terasa hilang lagi.</p>
+          </div>
+        </div>
+        <div class="item alert">
+          <div class="ico">😴</div>
+          <div>
+            <h3>Baca ulang bikin bosan dan ngantuk</h3>
+            <p>Buku dibuka berkali-kali atau video diputar lama, ujung-ujungnya fokus buyar.</p>
+          </div>
+        </div>
+        <div class="item alert">
+          <div class="ico">😵</div>
+          <div>
+            <h3>Bingung metode mana yang efektif</h3>
+            <p>Apalagi menjelang UTBK, ujian akhir, dan tugas kuliah yang datang barengan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manfaat">
+      <span class="kicker">Yang kamu dapat</span>
+      <h2>Belajar lebih pas, bukan lebih lama</h2>
+      <p class="sec-lead">Hasilnya bukan sekadar label, tapi panduan yang bisa kamu pakai besok pagi.</p>
+      <div class="cards">
+        <div class="item">
+          <div class="ico">⏳</div>
+          <div>
+            <h3>Hemat Waktu Belajar</h3>
+            <p>Fokus pada metode yang sesuai cara kerja otakmu sendiri, tanpa coba-coba terus.</p>
+          </div>
+        </div>
+        <div class="item green">
+          <div class="ico">⚡</div>
+          <div>
+            <h3>Cepat &amp; Praktis</h3>
+            <p>Hanya 8 pertanyaan ringan, selesai kurang dari 2 menit langsung di HP.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="ico">🧠</div>
+          <div>
+            <h3>Tips Langsung Pakai</h3>
+            <p>Panduan mencatat, menghafal, dan memahami materi sesuai tipe belajarmu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cara-kerja">
+      <span class="kicker">Cara kerjanya</span>
+      <h2>Tiga langkah, selesai.</h2>
+      <p class="sec-lead">Tidak perlu daftar, tidak perlu download aplikasi.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Jawab 8 pertanyaan singkat</h3>
+            <p>Sekadar soal kebiasaan belajarmu sehari-hari, pilih yang paling kamu rasakan.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Masukkan nama dan email</h3>
+            <p>Biar hasil analisismu bisa ditampilkan dengan nama kamu. Datanya tidak dikirim ke mana pun.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Lihat hasil &amp; tips belajarmu</h3>
+            <p>Kamu langsung tahu gaya dominan—Visual, Auditori, atau Kinestetik—plus tips praktisnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="final">
+      <div class="final-emoji">🎯</div>
+      <h2>Satu kuis kecil, cara belajar yang berubah.</h2>
+      <p>Gratis tanpa perlu bikin akun. Mulai sekarang, sebelum sesi belajar berikutnya.</p>
+      <a class="btn" href="../" data-cta>Mulai Kuis 8 Pertanyaan Sekarang <span class="arrow">→</span></a>
+      <p class="free">8 pertanyaan · ±2 menit · hasil langsung muncul</p>
+    </div>
+
+    <footer>© 2026 BelajarPas · Dibuat untuk belajar yang lebih pas.</footer>
+  </div>
+
+  <div class="sticky" id="sticky">
+    <div class="sticky-inner">
+      <p>Siap cek gaya belajarmu?<br />Gratis, cuma 2 menit.</p>
+      <a class="btn" href="../" data-cta>Mulai Kuis <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    var current = new URLSearchParams(window.location.search);
+    var utm = new URLSearchParams();
+    current.forEach(function (value, key) {
+      if (key.indexOf('utm_') === 0) utm.set(key, value);
+    });
+    var query = utm.toString();
+    if (query) {
+      document.querySelectorAll('a[data-cta]').forEach(function (link) {
+        var href = link.getAttribute('href');
+        link.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + query);
+      });
+    }
+
+    var sticky = document.getElementById('sticky');
+    function onScroll() {
+      sticky.classList.toggle('show', window.scrollY > 520);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
