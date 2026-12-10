@@ -4,15 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#6c5ce7" />
-<title>BelajarPas — Kuis Gaya Belajar</title>
+<title>BelajarPas: Kuis Gaya Belajar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #f7f7fc; --card: #ffffff; --ink: #1c1b33; --muted: #74738f;
+    --bg: #f7f7fc; --card: #ffffff; --ink: #1c1b33; --muted: #676683;
     --line: #ececf5; --primary: #6c5ce7; --primary-dark: #5746d6;
-    --primary-soft: #efecff; --mint: #00bfa6;
+    --primary-soft: #efecff; --mint: #007f6e;
     --shadow: 0 18px 45px rgba(48, 36, 121, .10); --radius: 24px;
   }
   * { box-sizing: border-box; }
@@ -166,7 +166,7 @@
   .result-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.4px; }
   .result-title {
     font-size: 38px; font-weight: 800; letter-spacing: -1.4px; margin: 6px 0 4px;
-    background: linear-gradient(135deg, var(--primary), #00bfa6);
+    background: linear-gradient(135deg, var(--primary), #008775);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .result-tagline { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 18px; }
@@ -204,18 +204,31 @@
   .hello { font-size: 13px; color: var(--muted); margin: -2px 0 12px; font-weight: 600; }
   .hello b { color: var(--primary-dark); }
   @media (min-width: 520px) { .app { padding-top: 40px; } }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #2a1a86;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
   <div class="app">
-    <div class="brand">
+    <header class="brand">
       <div class="brand-mark">B</div>
       <div>
         <div class="brand-name">BelajarPas</div>
         <div class="brand-sub">Kuis Gaya Belajar</div>
       </div>
-    </div>
+    </header>
 
+    <main>
     <section class="step active" id="step-start">
       <div class="hero-art">
         <span class="float one">✏️</span>
@@ -224,7 +237,7 @@
         <div class="hero-emoji">🧠</div>
       </div>
       <div class="card" style="text-align:center; padding-top:8px;">
-        <span class="eyebrow">✨ Kenali dirimu</span>
+        <span class="eyebrow">Kenali dirimu</span>
         <h1>Belajar lebih pas,<br />mulai dari tahu caramu.</h1>
         <p class="lead">Tiap orang punya cara belajar yang berbeda. Cari tahu apakah kamu lebih cocok sebagai pembelajar Visual, Auditori, atau Kinestetik.</p>
         <button class="btn" id="btn-start">Mulai Kuis <span class="arrow">→</span></button>
@@ -290,6 +303,8 @@
         <button class="btn ghost" id="btn-restart">↻ Ulangi Kuis</button>
       </div>
     </section>
+    </main>
+    <footer style="text-align:center; font-size:11px; font-weight:600; color:var(--muted); padding-top:18px;">© 2026 BelajarPas</footer>
   </div>
 
 <script>
@@ -365,7 +380,7 @@
       title: 'Visual', icon: '👁️', tagline: 'Belajar lewat apa yang kamu lihat',
       desc: 'Kamu menangkap informasi paling cepat lewat gambar, diagram, warna, dan tata letak. Otakmu suka membangun “peta” visual dulu sebelum memahami sebuah ide. Saat materi disajikan rapi dan terlihat, semuanya jadi lebih masuk akal.',
       tips: [
-        'Ubah catatan menjadi mind map atau diagram — cukup satu halaman untuk satu topik.',
+        'Ubah catatan menjadi mind map atau diagram, cukup satu halaman untuk satu topik.',
         'Pakai warna konsisten: hijau untuk ide utama, kuning untuk contoh, merah untuk bagian yang sering salah.',
         'Sebelum ujian, tutup buku lalu gambar ulang peta besarnya dari ingatanmu.'
       ]

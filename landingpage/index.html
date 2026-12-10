@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#6c5ce7" />
-<title>BelajarPas — Cek Gaya Belajarmu dalam 2 Menit</title>
+<title>BelajarPas: Cek Gaya Belajarmu dalam 2 Menit</title>
 <meta name="description" content="Belajar berjam-jam tapi materi susah nempel? Cek gaya belajar Visual, Auditori, atau Kinestetik lewat 8 pertanyaan singkat. Gratis, tanpa daftar." />
-<meta property="og:title" content="BelajarPas — Cek Gaya Belajarmu dalam 2 Menit" />
+<meta property="og:title" content="BelajarPas: Cek Gaya Belajarmu dalam 2 Menit" />
 <meta property="og:description" content="8 pertanyaan singkat untuk tahu cara belajar yang paling pas buat kamu. Gratis, tanpa perlu bikin akun." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -140,10 +140,9 @@
   section { padding-top: 54px; }
   .kicker {
     display: inline-block;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
+    letter-spacing: .2px;
     color: var(--primary);
     margin-bottom: 10px;
   }
@@ -285,13 +284,13 @@
   .mock-opt::before { content: ''; width: 22px; height: 22px; flex: 0 0 auto; border-radius: 7px; background: #fff; border: 1px solid var(--line); }
   .mock-opt.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
   .mock-opt.on::before { background: var(--primary); border-color: var(--primary); box-shadow: inset 0 0 0 5px var(--primary-soft); }
-  .mock-foot { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 11.5px; font-weight: 700; color: var(--mint); }
+  .mock-foot { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 11.5px; font-weight: 700; color: #007f6e; }
   .orbit-tag { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; font-size: 12px; font-weight: 800; box-shadow: 0 10px 24px rgba(48, 36, 121, .12); }
   .tag-v { top: -18px; right: -8px; color: var(--primary); }
-  .tag-a { bottom: -16px; left: -18px; color: #0aa78f; }
-  .tag-k { bottom: 22px; right: -26px; color: #e29100; }
+  .tag-a { bottom: -16px; left: -18px; color: #007f6e; }
+  .tag-k { bottom: 22px; right: -26px; color: #9a6400; }
 
-  /* TABLET — 640px sampai 1023px */
+  /* TABLET (640px sampai 1023px) */
   @media (min-width: 640px) and (max-width: 1023px) {
     .wrap { max-width: 720px; padding: 0 32px calc(100px + env(safe-area-inset-bottom)); }
     .topbar { padding-top: 28px; }
@@ -309,7 +308,7 @@
     .final { margin-top: 64px; }
   }
 
-  /* DESKTOP — 1024px ke atas */
+  /* DESKTOP (1024px ke atas) */
   @media (min-width: 1024px) {
     .wrap { max-width: 1120px; padding: 0 40px 80px; }
     .topbar { padding-top: 32px; }
@@ -350,6 +349,18 @@
     .final .btn { grid-area: 1 / 2 / 5 / 3; width: auto; min-width: 320px; }
     .sticky { display: none; }
   }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #2a1a86;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -359,11 +370,12 @@
       <div class="brand">BelajarPas<small>Kuis Gaya Belajar</small></div>
     </div>
 
+    <main>
     <header class="hero">
       <div class="hero-copy">
         <span class="badge"><span class="dot"></span> GRATIS · TANPA DAFTAR</span>
         <h1>Belajar Berjam-jam Tapi Materi Susah Nempel? <span class="hl">Cek Gaya Belajarmu dalam 2 Menit!</span></h1>
-        <p class="sub">Temukan apakah kamu tipe Visual, Auditori, atau Kinestetik lewat 8 pertanyaan singkat—lengkap dengan tips cara belajar yang paling pas buat persiapan ujian dan kuliah.</p>
+        <p class="sub">Temukan apakah kamu tipe Visual, Auditori, atau Kinestetik lewat 8 pertanyaan singkat, lengkap dengan tips cara belajar yang paling pas buat persiapan ujian dan kuliah.</p>
         <a class="btn" href="https://gregarious-nasturtium-f17c23.netlify.app/" data-cta>Cek Gaya Belajarku Sekarang (Gratis) <span class="arrow">→</span></a>
         <div class="micro">
           <span>⏱️ Kurang dari 2 menit</span>
@@ -473,7 +485,7 @@
           <div class="step-num">3</div>
           <div>
             <h3>Lihat hasil &amp; tips belajarmu</h3>
-            <p>Kamu langsung tahu gaya dominan—Visual, Auditori, atau Kinestetik—plus tips praktisnya.</p>
+            <p>Kamu langsung tahu gaya dominan, Visual, Auditori, atau Kinestetik, plus tips praktisnya.</p>
           </div>
         </div>
       </div>
@@ -483,9 +495,10 @@
       <div class="final-emoji">🎯</div>
       <h2>Satu kuis kecil, cara belajar yang berubah.</h2>
       <p>Gratis tanpa perlu bikin akun. Mulai sekarang, sebelum sesi belajar berikutnya.</p>
-      <a class="btn" href="https://gregarious-nasturtium-f17c23.netlify.app/" data-cta>Mulai Kuis 8 Pertanyaan Sekarang <span class="arrow">→</span></a>
+      <a class="btn" href="https://gregarious-nasturtium-f17c23.netlify.app/" data-cta>Mulai Kuis 8 Pertanyaan Sekarang</a>
       <p class="free">8 pertanyaan · ±2 menit · hasil langsung muncul</p>
     </div>
+    </main>
 
     <footer>© 2026 BelajarPas · Dibuat untuk belajar yang lebih pas.</footer>
   </div>
@@ -493,7 +506,7 @@
   <div class="sticky" id="sticky">
     <div class="sticky-inner">
       <p>Siap cek gaya belajarmu?<br />Gratis, cuma 2 menit.</p>
-      <a class="btn" href="https://gregarious-nasturtium-f17c23.netlify.app/" data-cta>Mulai Kuis <span class="arrow">→</span></a>
+      <a class="btn" href="https://gregarious-nasturtium-f17c23.netlify.app/" data-cta>Mulai Kuis</a>
     </div>
   </div>
 
